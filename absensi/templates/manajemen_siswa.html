@@ -1,0 +1,241 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <h2 class="fw-bold mb-4">
+        👨‍🎓 Manajemen Siswa
+    </h2>
+
+    
+
+    <!-- Statistik -->
+    <div class="row mb-4">
+
+        <div class="col-md-6 mb-3">
+
+            <div class="card border-0 shadow-lg bg-primary text-white">
+
+                <div class="card-body">
+
+                    <h5>Total User</h5>
+
+                    <h1>
+                        {{ users.count }}
+                    </h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+            <div class="card border-0 shadow-lg bg-success text-white">
+
+                <div class="card-body">
+
+                    <h5>Total Siswa</h5>
+
+                    <h1 id="jumlahSiswa">
+                        0
+                    </h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Card Table -->
+    <div class="card border-0 shadow-lg">
+
+        <div class="card-header bg-dark text-white">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-6">
+
+                    <h4 class="mb-0">
+                        Daftar Pengguna
+                    </h4>
+
+                </div>
+
+                <div class="col-md-6 text-end">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="form-control"
+                        placeholder="🔍 Cari Username..."
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table
+                    class="table table-hover align-middle"
+                    id="userTable"
+                >
+
+                    <thead class="table-primary">
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Aksi</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for user in users %}
+
+                        <tr>
+
+                            <td>
+                                {{ user.id }}
+                            </td>
+
+                            <td>
+                                <strong>
+                                    {{ user.username }}
+                                </strong>
+                            </td>
+
+                            <td>
+                                {{ user.email }}
+                            </td>
+
+                            <td>
+
+                                {% if user.is_superuser %}
+
+                                <span class="badge bg-danger">
+                                    Admin
+                                </span>
+
+                                {% else %}
+
+                                <span class="badge bg-success siswa-badge">
+                                    Siswa
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if not user.is_superuser %}
+
+                                <a
+                                    href="{% url 'hapus_siswa' user.id %}"
+                                    class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Yakin ingin menghapus user ini?')"
+                                >
+
+                                    🗑 Hapus
+
+                                </a>
+
+                                {% else %}
+
+                                <span class="badge bg-secondary">
+
+                                    Protected
+
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// =======================
+// SEARCH USER
+// =======================
+
+const searchInput =
+document.getElementById("searchInput");
+
+searchInput.addEventListener(
+"keyup",
+function(){
+
+let filter =
+this.value.toLowerCase();
+
+let rows =
+document.querySelectorAll(
+"#userTable tbody tr"
+);
+
+rows.forEach(row => {
+
+let username =
+row.cells[1]
+.textContent
+.toLowerCase();
+
+row.style.display =
+username.includes(filter)
+? ""
+: "none";
+
+});
+
+}
+);
+
+
+// =======================
+// HITUNG SISWA
+// =======================
+
+let siswa =
+document.querySelectorAll(
+'.siswa-badge'
+).length;
+
+document.getElementById(
+'jumlahSiswa'
+).innerText = siswa;
+
+</script>
+
+{% endblock %}

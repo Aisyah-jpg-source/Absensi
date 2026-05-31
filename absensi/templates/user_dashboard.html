@@ -1,0 +1,236 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold text-dark">
+                Dashboard User
+            </h2>
+
+            <p class="text-muted">
+                Selamat datang, {{ request.user.username }}
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Statistik -->
+
+    <div class="row">
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card border-0 shadow-lg bg-success text-white">
+
+                <div class="card-body text-center">
+
+                    <h5>Total Hadir</h5>
+
+                    <h1 class="fw-bold">
+                        {{ hadir }}
+                    </h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card border-0 shadow-lg bg-warning">
+
+                <div class="card-body text-center">
+
+                    <h5>Total Izin</h5>
+
+                    <h1 class="fw-bold">
+                        {{ izin }}
+                    </h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card border-0 shadow-lg bg-danger text-white">
+
+                <div class="card-body text-center">
+
+                    <h5>Total Alfa</h5>
+
+                    <h1 class="fw-bold">
+                        {{ alfa }}
+                    </h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Menu Cepat -->
+
+    <div class="card border-0 shadow-lg mt-4 mb-4">
+
+        <div class="card-body">
+
+            <h4 class="mb-4">
+                Menu Cepat
+            </h4>
+
+            <div class="row">
+
+                <div class="col-md-3 mb-3">
+
+                    <a href="{% url 'tambah_absensi' %}"
+                       class="btn btn-primary w-100 p-3">
+
+                        📌 Absen Hari Ini
+
+                    </a>
+
+                </div>
+
+                <div class="col-md-3 mb-3">
+
+                    <a href="{% url 'ajukan_izin' %}"
+                       class="btn btn-warning w-100 p-3">
+
+                        📝 Ajukan Izin
+
+                    </a>
+
+                </div>
+
+                <div class="col-md-3 mb-3">
+
+                    <a href="{% url 'edit_profile' %}"
+                       class="btn btn-success w-100 p-3">
+
+                        👤 Edit Profil
+
+                    </a>
+
+                </div>
+
+                <div class="col-md-3 mb-3">
+
+                    <a href="{% url 'riwayat_absensi' %}"
+                     class="btn btn-dark w-100 p-3">
+
+                     📋 Riwayat Absensi
+
+                     </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Riwayat -->
+
+    <div id="riwayat" class="card border-0 shadow-lg">
+
+        <div class="card-body">
+
+            <h4 class="mb-4">
+                Riwayat Absensi Terbaru
+            </h4>
+
+            <table class="table table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Tanggal</th>
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for d in terbaru %}
+
+                    <tr>
+
+                        <td>{{ d.tanggal }}</td>
+
+                        <td>
+
+                            {% if d.status == 'Hadir' %}
+
+                            <span class="badge bg-success">
+                                Hadir
+                            </span>
+
+                            {% elif d.status == 'Izin' %}
+
+                            <span class="badge bg-warning text-dark">
+                                Izin
+                            </span>
+
+                            {% elif d.status == 'Sakit' %}
+
+                            <span class="badge bg-info">
+                                Sakit
+                            </span>
+
+                            {% elif d.status == 'Alfa' %}
+
+                            <span class="badge bg-danger">
+                                Alfa
+                            </span>
+
+                            {% elif d.status == 'Pending Izin' %}
+
+                            <span class="badge bg-secondary">
+                                Pending Izin
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="2" class="text-center">
+
+                            Belum ada data absensi
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

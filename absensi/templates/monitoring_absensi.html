@@ -1,0 +1,234 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="fw-bold">
+            Monitoring Absensi
+        </h2>
+
+        <a href="{% url 'dashboard' %}"
+           class="btn btn-secondary">
+
+            Kembali
+
+        </a>
+
+    </div>
+
+    <div class="card shadow border-0">
+
+        <div class="card-body">
+
+            <!-- Search -->
+
+            <div class="row mb-3">
+
+                <div class="col-md-4">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="form-control"
+                        placeholder="Cari Nama Siswa..."
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- Table -->
+
+            <div class="table-responsive">
+
+                <table
+                    class="table table-hover table-striped"
+                    id="absensiTable"
+                >
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>Nama</th>
+                            <th>Tanggal</th>
+                            <th>Status</th>
+                            <th>Approve</th>
+                            <th>Hapus</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for d in data %}
+
+                        <tr>
+
+                            <td>
+
+                                {{ d.user.username }}
+
+                            </td>
+
+                            <td>
+
+                                {{ d.tanggal }}
+
+                            </td>
+
+                            <td>
+
+                                {% if d.status == 'Hadir' %}
+
+                                    <span class="badge bg-success">
+
+                                        Hadir
+
+                                    </span>
+
+                                {% elif d.status == 'Izin' %}
+
+                                    <span class="badge bg-warning text-dark">
+
+                                        Izin
+
+                                    </span>
+
+                                {% elif d.status == 'Sakit' %}
+
+                                    <span class="badge bg-info">
+
+                                        Sakit
+
+                                    </span>
+
+                                {% elif d.status == 'Alfa' %}
+
+                                    <span class="badge bg-danger">
+
+                                        Alfa
+
+                                    </span>
+
+                                {% elif d.status == 'Pending Izin' %}
+
+                                    <span class="badge bg-secondary">
+
+                                        Pending Izin
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if d.status == 'Pending Izin' %}
+
+                                    <a
+                                        href="{% url 'approve_izin' d.id %}"
+                                        class="btn btn-success btn-sm"
+                                    >
+
+                                        Approve
+
+                                    </a>
+
+                                {% else %}
+
+                                    -
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <a
+                                    href="{% url 'hapus_absensi' d.id %}"
+                                    class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Yakin ingin menghapus data absensi ini?')"
+                                >
+
+                                    Hapus
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td
+                                colspan="5"
+                                class="text-center"
+                            >
+
+                                Belum ada data absensi
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const searchInput =
+document.getElementById(
+    "searchInput"
+);
+
+searchInput.addEventListener(
+    "keyup",
+    function() {
+
+        let filter =
+        this.value.toLowerCase();
+
+        let rows =
+        document.querySelectorAll(
+            "#absensiTable tbody tr"
+        );
+
+        rows.forEach(row => {
+
+            let nama =
+            row.cells[0]
+            .textContent
+            .toLowerCase();
+
+            row.style.display =
+            nama.includes(filter)
+            ? ""
+            : "none";
+
+        });
+
+    }
+);
+
+</script>
+
+{% endblock %}
